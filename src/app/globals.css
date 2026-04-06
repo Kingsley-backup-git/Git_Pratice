@@ -1,0 +1,100 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+}
+
+.background { 
+background-image: url("/personal.png");
+background-repeat: no-repeat;
+background-size: cover;
+background-attachment: fixed;
+
+}
+
+.box-with-gradient-border {
+  position: relative;
+  background: white;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  z-index: 1;
+  overflow: hidden;
+}
+
+/* This is the gradient border layer */
+.box-with-gradient-border::before {
+  content: '';
+  position: absolute;
+ inset:0px;
+  padding: 5px; /* Border thickness */
+  background: linear-gradient(to right, #ff416c, #ff4b2b);
+  border-radius: 2px;
+  z-index: -1;
+ 
+   -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+  mask-composite: exclude;
+   
+}
+
+ /* .gradient-btn {
+      border: 6px solid transparent;
+      border-image: linear-gradient(45deg, #f00, #0f0, #00f) 1 1 0 0;
+      padding: 20px;
+      border-radius: 25px;
+      font-family: sans-serif;
+    } */
+
+.gradient-btn {
+  position: relative;
+  background: white;
+  padding: 0.7rem 1.5rem;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  z-index: 1;
+  overflow: hidden;
+}
+
+.gradient-btn::before {
+  content: '';
+  position: absolute;
+ inset : 0;
+  padding:10px;
+  background: linear-gradient(to right, #43e97b, #38f9d7);
+  border-radius: 2px;
+  -webkit-mask: 
+        linear-gradient(#fff 0 0) content-box, 
+        linear-gradient(#fff 0 0);
+      -webkit-mask-composite: destination-out;
+  z-index: -1;
+    mask-composite: exclude;
+}
+
+/* .gradient-btn::after {
+  content: '';
+  position: absolute;
+  top: -2px;
+  left: -2px;
+  right: -2px;
+  bottom: -2px;
+  background: white;
+  border-radius: 10px;
+  z-index: -1;
+} */
+
+
+.my-element {
+  background: white;
+  @variant dark {
+    background: black;
+  }
+}
